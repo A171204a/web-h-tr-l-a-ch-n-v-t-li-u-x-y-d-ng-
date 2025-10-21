@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<style>
+    /* .evaluate-GX, .evaluate-C {
+            display: none;
+        }
+.evaluate-GX.active, .evaluate-C.active {
+            display: block;
+        }
+.result-GX, .result-C {
+            display: none;
+        } 
+.result-GX.active, .result-C.active {
+            display: block;
+        }
+button {
+    cursor: pointer;
+}
+button:disabled{
+    cursor: not-allowed;
+} */
+</style>
+<body>
+    <header>
+        Hệ thống Hỗ trợ Quyết định 
+        <br>
+        Lựa chọn vật liệu xây dựng tối ưu với phương pháp AHP-TOPSIS
+    </header>
+    <main>
+        <!-- chon vat lieu xay dung  -->
+        <div class="choose">
+            <div>Chọn vật liệu:</div>
+            <div class="chooseMaterial">
+                <input type="radio" name="material" value="gachxay" checked onchange="chooseMaterial()" >
+                <label for="">Gạch xây</label>
+            </div>
+            <div class="chooseMaterial">
+                <input type="radio" name="material" value="cat" onchange="chooseMaterial()">
+                <label for="">Cát</label>
+            </div>
+        </div>
+        <!-- END chon vat lieu xay dung  -->
+
+        <!-- danh gia cac tieu chi  -->
+         <div class="evaluate">
+            <div class="note">
+                Mức độ ưu tiên: 1=Thấp, 3=Trung bình, 5=Cao, 7=Rất cao, 9=Cực cao
+            </div>
+            <div class="evaluate-GX active">
+                <div class="containt">
+                    <label for="">Chi phí</label>
+                    <input type="range" min="1" max="9" step="1" id="gia-GX" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="gia-GX-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Cường độ chịu nén</label>
+                    <input type="range" min="1" max="9" step="1" id="cuongdo-GX" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="cuongdo-GX-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Hệ số dẫn nhiệt</label>
+                    <input type="range" min="1" max="9" step="1" id="dannhiet-GX" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="dannhiet-GX-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Độ bền</label>
+                    <input type="range" min="1" max="9" step="1" id="doben-GX" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="doben-GX-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Khả năng cách âm</label>
+                    <input type="range" min="1" max="9" step="1" id="cacham-GX" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="cacham-GX-value">1</div>
+                </div>
+            </div>
+            <div class="evaluate-C ">
+                <div class="containt">
+                    <label for="">Chi phí</label>
+                    <input type="range" min="1" max="9" value="1" step="1" id="gia-C" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="gia-C-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Hàm lượng bùn, sét</label>
+                    <input type="range" min="1" max="9" value="1" step="1" id="hamluong-C" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="hamluong-C-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Khối lượng thể tích</label>
+                    <input type="range" min="1" max="9" value="1" step="1" id="thetich-C" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="thetich-C-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Độ ẩm</label>
+                    <input type="range" min="1" max="9" value="1" step="1" id="doam-C" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="doam-C-value">1</div>
+                </div>
+                <div class="containt">
+                    <label for="">Mô đun độ lớn</label>
+                    <input type="range" min="1" max="9" value="1" step="1" id="modun-C" oninput="laygiatrislider(this)">
+                    <div class="slider-value" id="modun-C-value">1</div>
+                </div>
+            </div>
+            <button id="calculate" onclick="calculate()">Tính toán</button>
+         </div>
+        <!-- END danh gia cac tieu chi  -->
+
+        <!-- bang ket qua  -->
+         <div class="result">
+            <table id="result-table">
+                <thead class="result-GX active">
+                    <tr>
+                        <th>Xếp hạng</th>
+                        <th>Tên vật liệu</th>
+                        <th>Chi phí</th>
+                        <th>Cường độ nén</th>
+                        <th>Hệ số dẫn nhiệt</th>
+                        <th>Độ bền</th>
+                        <th>Khả năng cách âm</th>
+                        <th>Điểm TOPSIS</th>
+                    </tr>
+                </thead>
+                <thead class="result-C ">
+                    <tr>
+                        <th>Xếp hạng</th>
+                        <th>Tên vật liệu</th>
+                        <th>Chi phí</th>
+                        <th>Hàm lượng bùn, sét</th>
+                        <th>Khối lượng thể tích</th>
+                        <th>Độ ẩm</th>
+                        <th>Mô đun độ lớn</th>
+                        <th>Điểm TOPSIS</th>
+                    </tr>
+                </thead>
+                <tbody id="result-body"></tbody>
+            </table>
+        </div>
+        <!-- END bang ket qua  -->
+    </main>
+</body>
+</html>
+
+
+<script>
+
+    // Cập nhật giá trị thanh trượt
+    function laygiatrislider(slider){
+        document.getElementById(slider.id+'-value').textContent=slider.value;
+    } 
+
+    // khi an chon vat lieu 
+    function chooseMaterial(){
+        //lay gia tri (value) cua radio dang duoc chon trong nhom co name= meterial
+        const material= document.querySelector('input[name="material"]:checked').value;
+        //hien thi hoac an cac class 
+        document.querySelector('.evaluate-GX').classList.toggle('active',material === 'gachxay');
+        document.querySelector('.evaluate-C').classList.toggle('active',material === 'cat');
+        document.querySelector('.result-GX').classList.toggle('active',material === 'gachxay');
+        document.querySelector('.result-C').classList.toggle('active',material === 'cat');
+        document.getElementById('result-body').innerHTML = '';
+    }
+
+    //hien thi ket qua
+    async function calculate(){
+        //vo hieu hoa nut tinh toan 
+        const btn = document.getElementById('calculate');
+        btn.disabled=true;
+
+        //lay value vat lieu trong radio
+        const material=document.querySelector('input[name="material"]:checked').value;
+        //tim danh sach slider voi material dc chon
+        const slider =material === 'gachxay'
+        ?['gia-GX','cuongdo-GX','dannhiet-GX','doben-GX','cacham-GX']
+        :['gia-C','hamluong-C','thetich-C','doam-C','modun-C']
+        //lay gtri thanh slider
+        const slidervalue=slider.map(id => parseInt(document.getElementById(id).value));
+
+        //gui yeu cau toi backend va hien thi ket qua
+        try{
+            //gui yeu cau toi backend
+            const response =await fetch('http://localhost:5000/api/calculate',{
+                method:'POST',
+                headers:{'Content-type': 'application/json'},
+                body: JSON.stringify({material, slider_value:slidervalue})
+            });
+            if(!response.ok) throw new Error('Lỗi mạng');
+            //hien thi ket qua
+            const tbody =document.getElementById('result-body');//tim den noi co id la result-body
+            tbody.innerHTML='';//xoa tat ca noi dung cua bang
+            rankedResults.forEach(item =>{
+                const row =document.createElement('tr');//tao hang moi trong bang 
+                if(material=='gachxay'){
+                    row.innerHTML=//dien noi dung vao trong bang 
+                    `
+                        <td class="rank -${item.rank}">${item.rank}</td>
+                        <td>${item.ten}</td>
+                        <td>${item.gia}</td>
+                        <td>${item.cuongdo}</td>
+                        <td>${item.cachnhiet}</td>
+                        <td>${item.doben}</td>
+                        <td>${item.cacham}</td>
+                        <td>${item.score}</td>
+                    `
+                }else{
+                    row.innerHTML=//dien noi dung vao trong bang 
+                    `
+                        <td class="rank -${item.rank}">${item.rank}</td>
+                        <td>${item.ten}</td>
+                        <td>${item.gia}</td>
+                        <td>${item.HamLuongBunSet}</td>
+                        <td>${item.KhoiLuongTheTich}</td>
+                        <td>${item.DoAm}</td>
+                        <td>${item.MoDunDoLon}</td>
+                        <td>${item.score}</td>
+                    `
+                }
+                tbody.appendChild(row);//hien thi noi dung vua dien 
+            });
+                
+            
+        }catch(error){
+            console.error('Lỗi khi lấy dữ liệu:',error);
+            alert('Không thể lấy dữ liệu từ server. Vui lòng kiểm tra kết nối hoặc server SQL.');
+            
+        }finally{
+            //khoi nay luon chay du co loi hay ko 
+            btn.disabled=false;
+        }
+    } 
+</script>

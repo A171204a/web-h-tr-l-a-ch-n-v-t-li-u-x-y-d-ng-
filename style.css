@@ -1,0 +1,251 @@
+/* Biến màu sắc */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset và cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        header br {
+            display: none;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 2rem;
+        }
+
+        /* Sections chung */
+        .choose, .evaluate, .result {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Section chọn vật liệu */
+        .choose > div:first-child {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .chooseMaterial {
+            display: inline-block;
+            margin-right: 2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .chooseMaterial input[type="radio"] {
+            margin-right: 0.5rem;
+            accent-color: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        .chooseMaterial label {
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .chooseMaterial:hover label {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        /* Section đánh giá */
+        .note {
+            background-color: #fff9e6;
+            border-left: 4px solid var(--warning);
+            padding: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            font-size: 0.9rem;
+        }
+
+        .containt {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .containt label {
+            flex: 0 0 200px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .containt input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            margin: 0 1rem;
+            -webkit-appearance: none;
+        }
+
+        .containt input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .containt input[type="range"]::-webkit-slider-thumb:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .slider-value {
+            flex: 0 0 40px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--secondary);
+            background: #f0f8ff;
+            padding: 0.5rem;
+            border-radius: 4px;
+            min-width: 40px;
+            transition: var(--transition);
+        }
+
+        /* Nút tính toán */
+        #calculate {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: block;
+            margin: 2rem auto 0;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        #calculate:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Bảng kết quả */
+        .result {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e8f4fc;
+        }
+
+        /* Hiệu ứng xếp hạng */
+        .rank-1 {
+            background-color: #ffd700 !important;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .rank-2 {
+            background-color: #c0c0c0 !important;
+            font-weight: bold;
+        }
+
+        .rank-3 {
+            background-color: #cd7f32 !important;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Hiển thị/ẩn các phần */
+        .evaluate-GX, .evaluate-C, .result-GX, .result-C {
+            display: none;
+        }
+
+        .evaluate-GX.active, .evaluate-C.active, .result-GX.active, .result-C.active {
+            display: block;
+        }
+
+        
+
+        
